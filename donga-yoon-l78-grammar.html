@@ -1,0 +1,229 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이스턴영어 | 중2 동아(윤정미) 7·8과 문법 4가지 통합</title>
+<style>
+:root{--sky:#4FB3E6;--sky2:#E3F3FB;--navy:#1F3A5F;--ink:#2b2f36;--ok:#2E9B63;--no:#D64545;--line:#d6e3ec;--warn:#B7791F}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8fb;color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px 120px}
+header{background:#fff;border-bottom:3px solid var(--sky);position:sticky;top:0;z-index:5}
+header .in{max-width:720px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;color:#3a3a3a;line-height:1.15}
+.brand small{display:block;font-size:9.5px;letter-spacing:2px;color:var(--sky);font-weight:800}
+.prog{margin-left:auto;font-size:13px;color:#555;text-align:right;min-width:100px}
+.bar{height:6px;background:var(--sky2);border-radius:3px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sky);width:0;transition:width .2s}
+h1{font-size:21px;color:var(--navy);margin:20px 0 4px}
+.sub{color:#666;font-size:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
+.sec{display:inline-block;background:var(--navy);color:#fff;border-radius:20px;padding:4px 13px;font-size:13px;font-weight:800;margin:22px 0 2px}
+.psg{background:#fbfdff;border:1.5px solid var(--sky);border-radius:12px;padding:12px 13px;margin:16px 0 4px;font-size:15px}
+.psg .lab{font-weight:800;color:var(--sky);font-size:14px;margin-bottom:6px}
+.psg p{margin:0 0 5px}.psg .pt{font-weight:800;color:var(--navy)}
+details.psg summary{cursor:pointer;font-weight:800;color:var(--sky);font-size:14px}
+.blank{display:inline-block;min-width:70px;border-bottom:1.5px solid #333;margin:0 3px;height:1em}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.meta span{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#eef3f7;color:#556}
+.meta .L{background:var(--sky2);color:var(--navy)}
+.meta .lv-하{background:#E8F6EE;color:#2E8B57}.meta .lv-중{background:#FFF4DB;color:#B7791F}.meta .lv-상{background:#FDECEC;color:#C53030}
+.meta .res-ok{background:var(--ok);color:#fff}.meta .res-fix{background:#FFF4DB;color:var(--warn)}.meta .res-no{background:var(--no);color:#fff}
+.stem{font-weight:700;margin-bottom:8px}.num{color:var(--navy);margin-right:4px}
+.box{border:1px solid #aab4be;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:15px;background:#fff}
+.box b.lb{color:var(--navy);margin-right:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;margin:6px 0;font:inherit;font-size:15.5px;color:inherit;cursor:pointer}
+.opt .c{flex:0 0 auto;font-weight:800;color:var(--navy)}
+.opt.sel{border-color:var(--sky);background:var(--sky2)}
+.opt.prev{border-style:dashed;border-color:var(--no);color:#999}
+.ro .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:#E8F6EE}.opt.mine{border-color:var(--no);background:#FDECEC}
+.opt .tg{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px}
+.opt.right .tg{background:var(--ok);color:#fff}.opt.mine .tg{background:var(--no);color:#fff}
+textarea{width:100%;min-height:64px;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--sky)}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0 12px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.foot .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.btn{white-space:nowrap;border:0;border-radius:11px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--sky);color:#fff}
+.btn.navy{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.big{flex:1;font-size:17px}
+.btn.send{background:#FEE500;color:#3a1d1d;width:100%;font-size:18px;padding:15px}
+.btn:disabled{opacity:.45}
+.mine-a{background:#f6f8fa;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px;min-height:1.5em}
+.model{background:#E8F6EE;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px}
+.pt2{font-size:13.5px;color:#666;margin:4px 0 8px}
+.chk{display:flex;gap:8px}.chk button{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer}
+.chk .o.on{background:var(--ok);border-color:var(--ok);color:#fff}.chk .x.on{background:var(--no);border-color:var(--no);color:#fff}
+.note{background:#FDECEC;color:var(--no);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;margin:4px 0 8px}
+.res{background:#fff;border:3px solid var(--sky);border-radius:18px;padding:12px 13px;margin:10px 0}
+.res .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--sky2);padding-bottom:6px;margin-bottom:4px}
+.res .nm{font-size:24px;font-weight:900;color:var(--navy)}
+.res .dt{font-size:12px;color:#777;text-align:right}
+.big{font-size:60px;font-weight:900;color:var(--navy);line-height:1;text-align:center;margin:4px 0 0}.big small{font-size:22px;color:#888}
+.bigsub{text-align:center;font-size:14px;color:#555;margin-top:2px}
+.split{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.split div{flex:1 0 21%;background:var(--sky2);border-radius:10px;padding:5px;text-align:center;font-size:13px}.split b{display:block;font-size:19px;color:var(--navy)}
+.lab2{font-weight:900;color:var(--navy);margin:9px 0 4px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{width:calc((100% - 60px)/13);min-width:22px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12.5px}
+.chip.ok{background:#E8F6EE;color:var(--ok)}.chip.fix{background:#FFE7A8;color:#8a5a00}.chip.no{background:var(--no);color:#fff}
+.wrongs{font-size:19px;font-weight:900;color:var(--no);line-height:1.4}
+.trow{display:flex;align-items:center;gap:8px;margin:2px 0;font-size:14.5px}
+.trow .tn{width:92px;font-weight:700}.trow .tb{flex:1;height:12px;background:#eef3f7;border-radius:7px;overflow:hidden}.trow .tb i{display:block;height:100%;background:var(--no)}
+.trow .tc{width:62px;text-align:right;font-weight:800}.trow.zero .tb i{background:var(--ok)}
+.legend{font-size:12px;color:#666;margin-top:5px}
+.card table.sum{width:100%;border-collapse:collapse;font-size:14px}.card table.sum td,.card table.sum th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.card table.sum th{background:var(--sky2);color:var(--navy);white-space:nowrap}
+table.hist{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}table.hist td,table.hist th{border:1px solid var(--line);padding:4px;text-align:center}table.hist th{background:var(--sky2);color:var(--navy)}
+.ex{margin-top:8px;background:#f6f9fb;border-left:4px solid var(--sky);padding:8px 10px;font-size:14.5px;border-radius:0 8px 8px 0}
+.ex.bad{border-left-color:var(--no);background:#FFF6F6}
+.ex b{color:var(--navy)}.ex.bad b{color:var(--no)}
+.picks{font-size:14.5px;font-weight:700;margin:6px 0}
+.muted{color:#777;font-size:14px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:9;max-width:90%;text-align:center}
+</style></head><body>
+<header><div class="in"><div class="brand"><svg width="30" height="30" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#4FB3E6"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="30" cy="30" r="19"/><ellipse cx="30" cy="30" rx="9.5" ry="19"/><path d="M11 30h38M30 11v38M14 20h32M14 40h32"/></g></svg><div>이스턴영어<small>EASTERN ENGLISH</small></div></div><div class="prog" id="prog"></div></div></header>
+<div class="wrap" id="app"></div>
+<div class="foot" id="foot" style="display:none"><div class="in" id="fin"></div></div>
+<script>
+const D={"meta": {"title": "중2 동아(윤정미) 7·8과 문법 4가지 통합", "short": "7·8과 문법 4가지 통합", "sub": "가주어 it · call A B · 현재완료 · -thing+형용사 | 객관식 16문항 + 서술형 4문항 · 각 5점", "key": "eastern_l78_grammar4_v1", "summary": "<table class=\"sum\">\n<tr><th>가주어 it<\/th><td><b>It + be + 형용사 + to부정사<\/b> = ~하는 것은 …하다<br>To learn English is fun. → It is fun to learn English.<br>함정: it을 ‘그것’으로 해석 X / 날씨·날짜·거리의 It(비인칭)과 구별 / to 빠뜨리기 / 의미상 주어는 for + 목적격(for us)<\/td><\/tr>\n<tr><th>call A B<\/th><td><b>call + 목적어 + 목적격 보어(명사)<\/b> = A를 B라고 부르다 (A = B)<br>They call it the Midsummer festival.<br>함정: as 쓰지 않기 / 순서 바꾸지 않기(call me Bob) / ‘전화하다’ call과 구별<\/td><\/tr>\n<tr><th>현재완료<\/th><td><b>have/has + 과거분사<\/b> (경험·계속·완료·결과)<br>I’ve never seen such a huge thing.<br>함정: yesterday, ago, last ~, When과 못 씀 / for + 기간, since + 시작한 때 / has gone to(가 버림) ≠ has been to(가 본 적 있음)<\/td><\/tr>\n<tr><th>-thing + 형용사<\/th><td><b>something / anything / nothing + 형용사<\/b> (형용사가 뒤에)<br>I don’t want you to do anything foolish.<br>함정: foolish anything X / 부사(-ly) X: something delicious O, something deliciously X<\/td><\/tr><\/table>"}, "Q": [{"n": 1, "L": "가주어 it", "t": "빈칸", "lv": "하", "stem": "빈칸에 들어갈 말로 알맞은 것은?", "box": "They believe <span class=\"blank\"><\/span> is important to remember dead people.", "opts": ["This", "They", "What", "It", "There"], "a": 4, "ex": "진주어 to remember dead people을 뒤로 보내고 주어 자리에 가주어 It을 써요. ‘고인을 기억하는 것은 중요하다’.", "why": ["가주어 자리에는 This를 쓰지 않아요. 가주어는 항상 It이에요.", "They(그들)는 뒤의 to부정사를 대신할 수 없어요.", "What은 의문사라서 이 문장에 맞지 않아요.", "", "There is는 ‘~이 있다’라는 뜻이라 important(형용사)와 어울리지 않아요."]}, {"n": 2, "L": "가주어 it", "t": "빈칸", "lv": "중", "stem": "빈칸에 들어갈 말로 알맞은 것은?", "box": "It is important <span class=\"blank\"><\/span> to follow the class rules.<br>(우리가 학급 규칙을 따르는 것은 중요하다.)", "opts": ["for us", "for we", "of our", "us", "our"], "a": 1, "ex": "to부정사의 행동을 하는 사람(의미상 주어)은 ‘for + 목적격’으로 to부정사 바로 앞에 써요. for us to follow ~.", "why": ["", "for 뒤에는 목적격을 써야 해요. we(주격)가 아니라 us.", "important 같은 형용사 뒤에는 of가 아니라 for를 써요. our(소유격)도 틀려요.", "for 없이 us만 쓸 수는 없어요.", "our(소유격)는 의미상 주어로 쓸 수 없어요. for us로 써요."]}, {"n": 3, "L": "가주어 it", "t": "쓰임 구별", "lv": "중", "stem": "밑줄 친 It의 쓰임이 <보기>와 같은 것은?", "boxlabel": "<보기>", "box": "<u>It<\/u> is fun to watch a movie with friends.", "opts": ["<u>It<\/u> was very quiet in the jungle.", "<u>It<\/u> is March 15 today.", "<u>It<\/u> is a giant wooden statue.", "<u>It<\/u> is far from here.", "<u>It<\/u> isn’t easy to exercise every day."], "a": 5, "ex": "<보기>와 ⑤는 뒤에 진주어(to부정사)가 있는 가주어 It이에요. It 뒤에 to부정사가 따라오는지 확인하면 쉽게 구별돼요.", "why": ["조용함(날씨·상황)을 나타내는 비인칭 주어 It이에요. 뒤에 to부정사가 없어요.", "날짜를 나타내는 비인칭 주어 It이에요.", "‘그것은’이라고 해석하는 대명사 It이에요.", "거리를 나타내는 비인칭 주어 It이에요.", ""]}, {"n": 4, "L": "call A B", "t": "영작", "lv": "하", "stem": "우리말을 영어로 바르게 옮긴 것은?", "box": "사람들은 그것을 한여름 축제라고 부른다.", "opts": ["People call the Midsummer festival it.", "People call it the Midsummer festival.", "People call it as the Midsummer festival.", "People call to it the Midsummer festival.", "People called it the Midsummer festival."], "a": 2, "ex": "call + 목적어(it) + 목적격 보어(the Midsummer festival) = ‘~을 …라고 부르다’. 교과서 본문 문장이에요.", "why": ["목적어(it)와 보어(the Midsummer festival)의 순서가 바뀌었어요. call 바로 뒤에는 목적어가 와요.", "", "call A B에는 as를 쓰지 않아요. 가장 많이 나오는 함정이에요.", "call 뒤에 to를 쓰지 않아요.", "called는 과거(불렀다)예요. 우리말은 ‘부른다’(현재)라서 call을 써요."]}, {"n": 5, "L": "call A B", "t": "배열", "lv": "하", "stem": "우리말과 같도록 주어진 단어를 배열할 때, 네 번째로 오는 단어는?", "box": "Mia는 그 소년을 Einstein이라고 부른다.<br>( calls / the / Einstein / boy / Mia )", "opts": ["calls", "the", "Einstein", "boy", "Mia"], "a": 4, "ex": "Mia calls the boy Einstein. → 주어 + call + 목적어(the boy) + 목적격 보어(Einstein). 네 번째 단어는 boy예요.", "why": ["calls는 두 번째 단어예요.", "the는 세 번째 단어예요.", "Einstein은 다섯 번째(마지막) 단어예요. 목적격 보어는 목적어 뒤에 와요.", "", "Mia는 첫 번째 단어(주어)예요."]}, {"n": 6, "L": "call A B", "t": "쓰임 구별", "lv": "중", "stem": "밑줄 친 call의 쓰임이 <보기>와 같은 것은?", "boxlabel": "<보기>", "box": "They <u>call<\/u> this day the Day of the Dead.", "opts": ["I will <u>call<\/u> you after school.", "Mr. Parker <u>called<\/u> Travis into the office.", "My friends <u>call<\/u> me Bob.", "Did anyone <u>call<\/u> me last night?", "She <u>called<\/u> his name loudly."], "a": 3, "ex": "<보기>와 ③은 ‘(목적어)를 …라고 부르다’예요. me = Bob처럼 목적어와 보어가 같은 대상이에요.", "why": ["‘전화하다’라는 뜻이에요. you 뒤에 보어가 없어요.", "‘(사무실로) 불러들이다’라는 뜻이에요. Travis = the office가 아니에요.", "", "‘전화하다’라는 뜻이에요.", "‘(이름을) 부르다, 외치다’라는 뜻이에요. his name 뒤에 보어가 없어요."]}, {"n": 7, "L": "현재완료", "t": "빈칸", "lv": "하", "stem": "빈칸에 들어갈 말로 알맞은 것은?", "box": "“I’ve never <span class=\"blank\"><\/span> such a huge thing,” said Eckels.", "opts": ["saw", "seeing", "see", "to see", "seen"], "a": 5, "ex": "I’ve = I have. 현재완료는 have + 과거분사. see - saw - seen 이라서 seen이에요.", "why": ["saw는 과거형이에요. have 뒤에는 과거분사 seen.", "seeing은 진행형(be + -ing)에 써요.", "see는 동사원형이에요.", "to see는 to부정사라 have 뒤에 올 수 없어요.", ""]}, {"n": 8, "L": "현재완료", "t": "어법", "lv": "중", "stem": "다음 중 어법상 <u>틀린<\/u> 문장은?", "opts": ["When have you met Mr. Parker?", "They have just arrived in the jungle.", "Eckels has always wanted to see a dinosaur.", "I have never seen a T. rex before.", "We have lived here since 2020."], "a": 1, "ex": "현재완료는 When(언제)으로 묻지 않아요. ‘딱 그때’를 묻는 말이라 과거형을 써요. → When did you meet Mr. Parker?", "why": ["", "just(막)와 함께 쓴 현재완료(완료)라서 맞아요.", "always와 함께 쓴 현재완료(계속)라서 맞아요.", "never, before와 함께 쓴 현재완료(경험)라서 맞아요.", "since 2020과 함께 쓴 현재완료(계속)라서 맞아요."]}, {"n": 9, "L": "현재완료", "t": "쓰임 구별", "lv": "중", "stem": "밑줄 친 부분의 용법이 <보기>와 같은 것은?", "boxlabel": "<보기>", "box": "We <u>’ve just arrived<\/u> in the jungle of 60 million years ago.", "opts": ["I <u>have never seen<\/u> such a huge thing.", "Eckels <u>has always wanted<\/u> to see a dinosaur.", "<u>Have<\/u> you ever <u>been<\/u> to Spain?", "The machine <u>has already stopped<\/u>.", "He <u>has lived<\/u> in Sweden since 2019."], "a": 4, "ex": "<보기>는 just(막)가 있는 ‘완료’ 용법이에요. ④도 already(이미)가 있는 완료 용법이에요.", "why": ["never(한 번도 ~않다)가 있는 ‘경험’ 용법이에요.", "always(늘, 계속)가 있는 ‘계속’ 용법이에요. 예전부터 지금까지 계속 원해 왔다는 뜻.", "ever가 있는 ‘경험’ 용법이에요.", "", "since 2019가 있는 ‘계속’ 용법이에요."]}, {"n": 10, "L": "현재완료", "t": "빈칸", "lv": "상", "stem": "대화의 빈칸 (A), (B), (C)에 들어갈 말로 바르게 짝지은 것은?", "box": "A: Where is Travis? I can’t find him.<br>B: He (A)<span class=\"blank\"><\/span> to the time machine. He isn’t here now.<br>A: I see. How long (B)<span class=\"blank\"><\/span> known him?<br>B: I’ve known him (C)<span class=\"blank\"><\/span> 2020.", "opts": ["has been – did you – for", "has been – have you – since", "has gone – did you – since", "has gone – have you – for", "has gone – have you – since"], "a": 5, "ex": "(A) 지금 여기 없다 → has gone to(가 버렸다, 결과). (B) known(과거분사)이 있으니 have you. (C) 2020은 시작한 때 → since.", "why": ["(A) has been to는 ‘가 본 적이 있다’라 지금 없다는 말과 안 맞아요. (B) did you known은 틀린 문장. (C) 2020에는 since.", "(A) has been to는 ‘가 본 적 있다’(경험)예요. He isn’t here now가 힌트라서 has gone.", "(B) did 뒤에는 동사원형이 와야 하는데 known이 있어서 have you를 써야 해요.", "(C) 2020은 ‘기간’이 아니라 ‘시작한 때’라 for가 아니라 since.", ""]}, {"n": 11, "L": "-thing+형용사", "t": "빈칸", "lv": "하", "stem": "우리말과 같도록 빈칸에 들어갈 말로 알맞은 것은?", "box": "나는 당신이 어리석은 어떤 행동도 하지 않기를 바랍니다.<br>I don’t want you to do <span class=\"blank\"><\/span>.", "opts": ["foolish anything", "anything foolish", "foolishly anything", "anything foolishly", "foolish nothing"], "a": 2, "ex": "-thing으로 끝나는 말(anything)을 꾸미는 형용사는 뒤에 와요. anything foolish. 교과서 본문 문장이에요.", "why": ["형용사가 앞에 왔어요. -thing은 형용사가 뒤에서 꾸며요.", "", "foolishly는 부사예요. 그리고 순서도 거꾸로예요.", "순서는 맞지만 foolishly는 부사예요. 명사를 꾸미는 건 형용사 foolish.", "foolish가 앞에 왔고, don’t와 nothing을 같이 쓰면 뜻이 이상해져요."]}, {"n": 12, "L": "-thing+형용사", "t": "빈칸", "lv": "중", "stem": "빈칸에 들어갈 말로 적절하지 <u>않은<\/u> 것은?", "box": "I want to eat something <span class=\"blank\"><\/span>.", "opts": ["sweet", "cold", "deliciously", "special", "new"], "a": 3, "ex": "something 뒤에는 형용사가 와요. deliciously는 -ly로 끝나는 부사라서 쓸 수 없어요. (something delicious는 가능)", "why": ["something sweet(단 것)은 맞아요.", "something cold(차가운 것)는 맞아요.", "", "something special(특별한 것)은 맞아요.", "something new(새로운 것)는 맞아요."]}, {"n": 13, "L": "-thing+형용사", "t": "어법", "lv": "중", "stem": "다음 중 어법상 <u>어색한<\/u> 문장은?", "opts": ["The kids are drawing funny something.", "I need something cold.", "Did you hear anything strange?", "There is nothing new in his idea.", "Is there anything interesting on TV?"], "a": 1, "ex": "something은 형용사가 뒤에서 꾸며요. → The kids are drawing something funny.", "why": ["", "something + 형용사(cold) 순서라서 맞아요.", "anything + 형용사(strange) 순서라서 맞아요.", "nothing + 형용사(new) 순서라서 맞아요.", "anything + 형용사(interesting) 순서라서 맞아요."]}, {"n": 14, "L": "통합", "t": "어법", "lv": "중", "stem": "다음 중 어법상 올바른 문장은?", "opts": ["It is not easy exercise every day.", "Her friends call Liz her.", "I saw strange something in the dark.", "My uncle has lived in Canada since 2010.", "I have met her two days ago."], "a": 4, "ex": "since 2010(2010년부터)과 현재완료(계속)를 바르게 썼어요. 나머지는 4가지 문법의 대표 함정이에요.", "why": ["가주어 문장은 진주어가 to부정사예요. → It is not easy to exercise every day.", "call + 목적어 + 보어 순서예요. → Her friends call her Liz.", "형용사는 something 뒤에 와요. → something strange", "", "ago(~ 전에)는 과거의 때라 현재완료와 못 써요. → I met her two days ago."]}, {"n": 15, "L": "통합", "t": "어법 개수", "lv": "상", "stem": "다음 중 어법상 올바른 문장의 개수는?", "box": "ⓐ It is exciting to watch the fireworks.<br>ⓑ They call Chicago as the Windy City.<br>ⓒ I have seen the parade last year.<br>ⓓ There is nothing wrong with his answer.<br>ⓔ Is it possible learn a new language at any age?<br>ⓕ The concert has already started.", "opts": ["1개", "2개", "3개", "4개", "5개"], "a": 3, "ex": "올바른 문장: ⓐ(가주어), ⓓ(nothing + 형용사), ⓕ(현재완료 완료) 3개. 틀린 문장: ⓑ as 빼기, ⓒ last year는 과거형 saw, ⓔ to learn.", "why": ["ⓐ, ⓓ, ⓕ 세 개가 맞아요. ⓑ as, ⓒ last year, ⓔ to 빠짐만 틀렸어요.", "ⓓ nothing wrong, ⓕ has already started도 맞는 문장이에요. 하나씩 다시 확인해 보세요.", "", "ⓑ는 as를 쓰면 안 되고, ⓒ는 last year와 현재완료를 같이 쓸 수 없어요.", "ⓔ Is it possible learn은 to가 빠져서 틀려요. 가주어 문장은 It ~ to부정사."]}, {"n": 16, "L": "통합", "t": "본문 어법", "lv": "상", "stem": "밑줄 친 ①~⑤ 중 어법상 <u>틀린<\/u> 것은?", "grp": "[16] 다음 글을 읽고, 물음에 답하시오.", "psg": "<p>My family ①<u>has lived<\/u> in Mexico since 2020. Every year, we enjoy a special festival on November 1 and 2. We ②<u>call it as the Day of the Dead<\/u>. People believe ③<u>it is important to remember<\/u> dead people. So we set up altars at home and put ④<u>something special<\/u> on them. I ⑤<u>have enjoyed<\/u> this festival five times.<\/p>", "opts": ["has lived", "call it as the Day of the Dead", "it is important to remember", "something special", "have enjoyed"], "a": 2, "ex": "call A B에는 as를 쓰지 않아요. → We call it the Day of the Dead. 교과서 7과 본문을 바꾼 문제예요. (변형)", "why": ["since 2020(2020년부터)과 함께 쓴 현재완료(계속)라서 맞아요.", "", "가주어 it + 진주어 to remember라서 맞아요.", "something + 형용사(special) 순서라서 맞아요.", "five times(다섯 번)와 함께 쓴 현재완료(경험)라서 맞아요."]}], "S": [{"n": 17, "L": "call A B", "t": "서술형·빈칸 완성", "lv": "하", "stem": "두 문장의 뜻이 같도록 call을 사용하여 빈칸에 알맞은 말을 쓰시오.", "box": "Her name is Elizabeth. Her friends say “Hi, Liz!” to her.<br>→ Her friends __________ Liz.", "model": ["call her"], "point": "call + 목적어(her) + 보어(Liz). call her as, call she, call Liz her는 틀려요. 주어가 Her friends(복수)라서 calls가 아니라 call."}, {"n": 18, "L": "가주어 it", "t": "서술형·문장 전환", "lv": "중", "stem": "주어진 문장을 가주어 It을 사용하여 바꿔 쓰시오.", "box": "To keep a diary every day is hard.", "model": ["It is hard to keep a diary every day."], "point": "It + is + 형용사 + to부정사. It is hard keep(to 빠짐), It is hard to keeping은 틀려요."}, {"n": 19, "L": "현재완료", "t": "서술형·어법 고치기", "lv": "중", "stem": "어법상 틀린 부분을 찾아 바르게 고쳐 문장 전체를 쓰시오. (a few minutes ago는 그대로 둘 것)", "box": "Eckels has left the path a few minutes ago.", "model": ["Eckels left the path a few minutes ago."], "point": "ago(~ 전에)는 정해진 과거의 때라 현재완료와 같이 못 써요. has left → left(과거형)."}, {"n": 20, "L": "통합", "t": "서술형·조건 영작", "lv": "상", "stem": "<조건>에 맞게 우리말을 영어로 쓰시오.", "box": "어리석은 무언가를 하는 것은 위험하다.<br><b>&lt;조건&gt;<\/b> 가주어 It을 쓸 것 / something, foolish를 쓸 것 / 7단어로 쓸 것", "model": ["It is dangerous to do something foolish."], "point": "가주어 It + is dangerous + 진주어 to do + something foolish(형용사는 뒤에). foolish something, to doing, 단어 수가 다르면 틀려요."}]}, M=D.meta, Q=D.Q||[], SQ=D.S||[], ALL=Q.concat(SQ), N='①②③④⑤', KEY=M.key;
+const PER=100/ALL.length, byN=n=>ALL.find(q=>q.n===n), isMC=q=>!!q.opts;
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{stage:'start'};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
+const tk=q=>q.t.startsWith('서술형')?'서술형':q.t;
+const meta=(q,extra='')=>`<div class="meta">${q.L?`<span class="L">${q.L}</span>`:''}<span>${q.t}</span><span class="lv-${q.lv}">${q.lv}</span>${extra}</div>`;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function foot(h){const f=$('#foot');if(!h){f.style.display='none';return}f.style.display='block';$('#fin').innerHTML=h}
+function prog(){const p=$('#prog');
+ if(S.stage!=='solve'){p.innerHTML=S.name?esc(S.name)+' 학생':'';return}
+ const d=S.pool.filter(n=>isMC(byN(n))?S.cur.mc[n]:(S.cur.wr[n]||'').trim()).length;
+ p.innerHTML=`${S.round===1?'1차 풀이':S.round+'차 다시 풀기'} <b>${d}/${S.pool.length}</b><div class="bar"><i style="width:${d/S.pool.length*100}%"></i></div>`}
+function render(){window.scrollTo(0,0);({start,solve,check,round,final})[S.stage]();prog()}
+// correctness of a question in a given round index (0-based)
+const okAt=(n,r)=>{const q=byN(n);return isMC(q)?S.mc[n]&&S.mc[n][r]===q.a:S.sc[n]&&S.sc[n][r]===1};
+const firstOk=n=>okAt(n,0);
+
+function start(){foot('');
+ $('#app').innerHTML=`<h1>${M.title}</h1><div class="sub">${M.sub||`문항 ${ALL.length}개 · 100점 만점`}</div>
+ <div class="card"><b>이름</b><input type="text" id="nm" placeholder="이름을 쓰세요" value="${esc(S.name||'')}">
+ <div class="muted" style="margin-bottom:14px">① 객관식은 번호를 누르고${SQ.length?', 서술형은 영어로 써요':''}.<br>② <b>제출하기</b>를 누르면 바로 채점돼요.${SQ.length?' 서술형은 모범답안을 보고 스스로 체크해요.':''}<br>③ 틀린 문제만 다시 풀어요. 다 맞힐 때까지!<br>④ 마지막에 전체 해설을 보고 <b>선생님께 전송하기</b>를 눌러요.</div>
+ <button class="btn big" style="width:100%" id="go">시작하기</button></div>`;
+ $('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v){alert('이름을 써 주세요.');return}
+  S={stage:'solve',name:v,round:1,pool:ALL.map(q=>q.n),mc:{},wr:{},sc:{},cur:{mc:{},wr:{},sc:{}},hist:[],revealed:[],start:Date.now()};save();render()}}
+
+function psgBlock(q,shown,open){if(!q.psg||shown.has(q.grp))return'';shown.add(q.grp);
+ return open?`<div class="psg"><div class="lab">${q.grp}</div>${q.psg}</div>`:`<details class="psg"><summary>${q.grp} 지문 보기</summary>${q.psg}</details>`}
+function solveQ(q){const r=S.round;
+ let h=`<div class="card" id="q${q.n}">${meta(q)}<div class="stem"><span class="num">${q.n}.</span>${q.stem}</div>${q.box?`<div class="box">${q.boxlabel?`<b class="lb">${esc(q.boxlabel)}</b>`:''}${q.box}</div>`:''}`;
+ if(isMC(q)){const prev=r>1?S.mc[q.n].slice():[];
+  if(r>1)h+=`<div class="note">지난번에 고른 ${prev.filter(Boolean).map(v=>N[v-1]).join(', ')}은(는) 틀렸어요. 다시 골라 보세요.</div>`;
+  q.opts.forEach((o,i)=>{const v=i+1;h+=`<button class="opt ${S.cur.mc[q.n]===v?'sel':''} ${prev.includes(v)?'prev':''}" data-q="${q.n}" data-v="${v}"><span class="c">${N[i]}</span><span>${o}</span></button>`})}
+ else{if(r>1)h+=`<div class="note">지난번 답: ${esc((S.wr[q.n]||[]).slice(-1)[0]||'(쓰지 않음)')}<br>틀린 곳을 고쳐서 다시 써 보세요.</div>`;
+  h+=`<textarea data-w="${q.n}" placeholder="영어로 답을 쓰세요" autocapitalize="sentences" autocomplete="off" spellcheck="false">${esc(S.cur.wr[q.n]||'')}</textarea>`}
+ return h+'</div>'}
+function solve(){const shown=new Set();
+ const mcs=S.pool.filter(n=>isMC(byN(n))), wrs=S.pool.filter(n=>!isMC(byN(n)));
+ let h=S.round===1?'':`<span class="sec">${S.round}차 · 틀린 문제 다시 풀기</span><div class="sub" style="margin-top:6px">틀린 ${S.pool.length}문제만 다시 풀어요. 정답은 다 맞힌 뒤 전체 해설에서 보여 줘요.</div>`;
+ if(mcs.length)h+=`<span class="sec">객관식</span>`+mcs.map(n=>{const q=byN(n);return psgBlock(q,shown,true)+solveQ(q)}).join('');
+ if(wrs.length)h+=`<span class="sec">서술형</span>`+wrs.map(n=>solveQ(byN(n))).join('');
+ $('#app').innerHTML=h;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const n=+b.dataset.q,v=+b.dataset.v;S.cur.mc[n]=v;save();
+  document.querySelectorAll(`#q${n} .opt`).forEach(x=>x.classList.toggle('sel',+x.dataset.v===v));prog()});
+ document.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.cur.wr[t.dataset.w]=t.value;save();prog()});
+ foot(`<button class="btn ghost" id="rs">처음으로</button><button class="btn big" id="sub">제출하기</button>`);
+ $('#rs').onclick=()=>{if(confirm('처음으로 갈까요? 지금까지 푼 기록이 모두 지워져요.')){localStorage.removeItem(KEY);S={stage:'start',name:S.name};render()}};
+ $('#sub').onclick=()=>{const e=S.pool.filter(n=>isMC(byN(n))?!S.cur.mc[n]:!(S.cur.wr[n]||'').trim());
+  if(e.length&&!confirm(`아직 안 푼 문제가 있어요: ${e.join(', ')}번\n그래도 제출할까요? 안 푼 문제는 틀린 것으로 처리돼요.`)){document.getElementById('q'+e[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!e.length&&!confirm('제출할까요? 제출하면 답을 바꿀 수 없어요.'))return;
+  const r=S.round-1;
+  if(r===0)S.time=new Date().toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  S.pool.forEach(n=>{const q=byN(n);
+   if(isMC(q)){(S.mc[n]=S.mc[n]||[])[r]=S.cur.mc[n]||0}
+   else{(S.wr[n]=S.wr[n]||[])[r]=(S.cur.wr[n]||'').trim();(S.sc[n]=S.sc[n]||[]);if(!S.wr[n][r])S.sc[n][r]=0}});
+  S.cur={mc:{},wr:{},sc:{}};
+  S.stage=S.pool.some(n=>!isMC(byN(n))&&S.wr[n][r])?'check':'round';
+  if(S.stage==='round')closeRound();save();render()}}
+
+function check(){const r=S.round-1, wrs=S.pool.filter(n=>!isMC(byN(n)));
+ const mcs=S.pool.filter(n=>isMC(byN(n))), mok=mcs.filter(n=>okAt(n,r)).length;
+ $('#app').innerHTML=`<div class="card" style="margin-top:16px;text-align:center">${mcs.length?`<div class="muted">객관식 채점 완료</div><div style="font-size:28px;font-weight:900;color:var(--navy)">${mcs.length}문제 중 ${mok}문제 정답</div>`:''}<div class="muted" style="margin-top:4px">이제 서술형을 스스로 채점해요. 모범답안과 비교해서 정직하게 체크하세요!</div></div>
+ <span class="sec">서술형 스스로 채점</span>`+wrs.map(n=>{const q=byN(n),w=S.wr[n][r];return `<div class="card" id="q${n}">${meta(q)}<div class="stem"><span class="num">${n}.</span>${q.stem}</div><div class="box">${q.box}</div>
+  <div class="muted">내 답</div><div class="mine-a">${w?esc(w):'<span class="muted">(쓰지 않음, 자동으로 틀림 처리)</span>'}</div>
+  <div class="muted">모범답안</div><div class="model">${q.model.map(esc).join('<br>')}</div><div class="pt2">채점 포인트: ${esc(q.point)}</div>
+  ${w?`<div class="chk"><button class="o ${S.sc[n][r]===1?'on':''}" data-s="${n}" data-v="1">맞았어요</button><button class="x ${S.sc[n][r]===0?'on':''}" data-s="${n}" data-v="0">틀렸어요</button></div>`:''}</div>`}).join('');
+ document.querySelectorAll('.chk button').forEach(b=>b.onclick=()=>{const n=+b.dataset.s;S.sc[n][r]=+b.dataset.v;save();
+  document.querySelectorAll(`[data-s="${n}"]`).forEach(x=>x.classList.toggle('on',x===b));upd()});
+ foot(`<button class="btn big navy" id="nx">채점 결과 보기</button>`);
+ const upd=()=>{const left=wrs.filter(n=>S.sc[n][r]===undefined).length;$('#nx').textContent=left?`서술형 ${left}문제 더 체크하세요`:'채점 결과 보기';$('#nx').disabled=!!left};upd();
+ $('#nx').onclick=()=>{closeRound();save();render()}}
+
+function closeRound(){const r=S.round-1, wrong=S.pool.filter(n=>!okAt(n,r));
+ S.hist.push({round:S.round,total:S.pool.length,wrong});
+ if(S.round===1){const ok=ALL.filter(q=>firstOk(q.n));S.first={score:Math.round(ok.length*PER),mc:Q.filter(q=>firstOk(q.n)).length,wr:SQ.filter(q=>firstOk(q.n)).length,wrong}}
+ S.remaining=wrong;S.stage=wrong.length?'round':'final'}
+
+function round(){const h=S.hist[S.hist.length-1], rem=S.remaining, f=S.first;
+ let top=S.round===1?`<div class="muted">${esc(S.name)} 학생의 1차 점수</div><div class="big">${f.score}<small>점</small></div><div class="bigsub">${ALL.length}문제 중 ${ALL.length-f.wrong.length}문제 정답</div>`
+  :`<div class="muted">${S.round}차 다시 풀기 결과</div><div style="font-size:22px;font-weight:900;color:var(--navy);margin-top:4px">${h.total}문제 중 ${h.total-rem.length}문제 더 맞혔어요</div><div class="muted">1차 점수 ${f.score}점 · 아직 ${rem.length}문제 남았어요</div>`;
+ $('#app').innerHTML=`<div class="card" style="margin-top:16px">${top}
+  <div class="lab2">아직 틀린 문제</div><div class="wrongs">${rem.join(', ')}</div>
+  <div class="chips" style="margin-top:8px">${ALL.map(q=>`<div class="chip ${rem.includes(q.n)?'no':(firstOk(q.n)?'ok':'fix')}">${q.n}</div>`).join('')}</div>
+  <div class="legend">초록 맞음 · 노랑 다시 풀어서 맞힘 · 빨강 아직 틀림</div></div>
+  <div class="muted" style="margin:8px 2px">틀린 문제의 정답은 아직 알려 주지 않아요. 다시 풀어서 맞혀 보세요!</div>`;
+ foot(`${S.round>=2?'<button class="btn ghost" id="give">정답 보고 끝내기</button>':''}<button class="btn big" id="re">틀린 ${rem.length}문제 다시 풀기</button>`);
+ $('#re').onclick=()=>{S.pool=rem.slice();S.round++;S.stage='solve';save();render()};
+ const g=$('#give');if(g)g.onclick=()=>{if(confirm(`남은 ${rem.length}문제는 정답을 보고 끝낼까요? 한 번 더 풀어 보는 걸 추천해요.`)){S.revealed=rem.slice();S.stage='final';save();render()}}}
+
+function pickLine(q){const a=isMC(q)?(S.mc[q.n]||[]):(S.wr[q.n]||[]);
+ if(isMC(q))return a.map((v,i)=>`${i+1}차 ${v?N[v-1]:'안 풂'}${v===q.a?' (정답)':''}`).join(' → ');
+ return a.map((v,i)=>`${i+1}차 ${v?'“'+esc(v)+'”':'(쓰지 않음)'}${S.sc[q.n]&&S.sc[q.n][i]===1?' (맞음)':''}`).join('<br>')}
+function status(n){return firstOk(n)?'ok':(S.revealed.includes(n)?'no':'fix')}
+function buildText(){const f=S.first, wrongTypes={};
+ f.wrong.forEach(n=>{const t=tk(byN(n));wrongTypes[t]=(wrongTypes[t]||0)+1});
+ let t=`[이스턴영어] ${M.short||M.title}\n이름: ${S.name}\n날짜: ${S.time||''}\n\n1차 점수: ${f.score}점`+(SQ.length?` (객관식 ${f.mc}/${Q.length}, 서술형 ${f.wr}/${SQ.length})`:'')+`\n`;
+ t+=`다 맞힐 때까지: ${S.hist.length}회 풀이`+(S.revealed.length?` (정답 보고 끝낸 문제: ${S.revealed.join(', ')}번)`:'')+`\n`;
+ t+=`1차 틀린 문제: ${f.wrong.length?f.wrong.join(', '):'없음'}\n`;
+ if(f.wrong.length)t+=`틀린 유형: ${Object.entries(wrongTypes).map(([k,v])=>k+' '+v+'개').join(', ')}\n`;
+ t+=`회차별: ${S.hist.map(h=>`${h.round}차 ${h.total-h.wrong.length}/${h.total}`).join(' → ')}\n`;
+ if(f.wrong.length){t+=`\n[오답 기록]\n`;f.wrong.forEach(n=>{const q=byN(n);
+  if(isMC(q))t+=`${n}번(${q.t}) 내 답 ${(S.mc[n]||[]).map(v=>v?N[v-1]:'안 풂').join('→')} / 정답 ${N[q.a-1]}\n`;
+  else t+=`${n}번(${q.t}) 1차 답: ${(S.wr[n]||[])[0]||'(쓰지 않음)'}\n`})}
+ return t}
+async function send(){const text=buildText();
+ if(navigator.share){try{await navigator.share({title:'이스턴영어 결과',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ copy(text,'결과를 복사했어요. 카카오톡 선생님 대화방에 붙여넣기 해서 보내 주세요.')}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+ toast(msg||'결과를 복사했어요.')}
+function finalQ(q,shown){const st=status(q.n), tag={ok:'<span class="res-ok">1차 정답</span>',fix:'<span class="res-fix">다시 풀어서 맞힘</span>',no:'<span class="res-no">정답 보고 끝냄</span>'}[st];
+ let h=psgBlock(q,shown,false)+`<div class="card ro" id="f${q.n}">${meta(q,tag)}<div class="stem"><span class="num">${q.n}.</span>${q.stem}</div>${q.box?`<div class="box">${q.boxlabel?`<b class="lb">${esc(q.boxlabel)}</b>`:''}${q.box}</div>`:''}`;
+ if(isMC(q)){const picks=(S.mc[q.n]||[]).filter(Boolean), wrongPicks=[...new Set(picks.filter(v=>v!==q.a))];
+  q.opts.forEach((o,i)=>{const v=i+1,c=v===q.a?'right':(wrongPicks.includes(v)?'mine':'');
+   h+=`<div class="opt ${c}"><span class="c">${N[i]}</span><span>${o}</span>${v===q.a?'<span class="tg">정답</span>':(wrongPicks.includes(v)?'<span class="tg">내 답</span>':'')}</div>`});
+  h+=`<div class="picks">정답 ${N[q.a-1]} · 내가 고른 답: ${pickLine(q)}</div>`;
+  wrongPicks.forEach(v=>{h+=`<div class="ex bad"><b>내가 고른 ${N[v-1]}이(가) 틀린 이유</b><br>${esc(q.why&&q.why[v-1]||'')}</div>`});
+  h+=`<div class="ex"><b>정답 ${N[q.a-1]}인 이유</b><br>${esc(q.ex)}</div>`}
+ else{h+=`<div class="picks">내 답:<br><span style="font-weight:400">${pickLine(q)}</span></div><div class="model"><b>모범답안</b><br>${q.model.map(esc).join('<br>')}</div>`;
+  if(!firstOk(q.n))h+=`<div class="ex bad"><b>1차 답이 틀린 이유 (채점 포인트)</b><br>${esc(q.point)}</div>`;else h+=`<div class="ex"><b>채점 포인트</b><br>${esc(q.point)}</div>`}
+ return h+'</div>'}
+function final(){const f=S.first, shown=new Set();
+ const types=[...new Set(ALL.map(tk))];
+ const trows=types.map(t=>{const qs=ALL.filter(q=>tk(q)===t),w=qs.filter(q=>!firstOk(q.n)).length;
+  return `<div class="trow ${w?'':'zero'}"><span class="tn">${t}</span><span class="tb"><i style="width:${w?w/qs.length*100:100}%"></i></span><span class="tc" style="color:${w?'var(--no)':'var(--ok)'}">${w?w+'개 틀림':'완벽'}</span></div>`}).join('');
+ const Ls=[...new Set(ALL.map(q=>q.L).filter(Boolean))];
+ const split=(SQ.length?`<div>객관식<b>${f.mc}/${Q.length}</b></div><div>서술형<b>${f.wr}/${SQ.length}</b></div>`:'')+Ls.map(L=>{const qs=ALL.filter(q=>q.L===L);return `<div>${L}<b>${qs.filter(q=>firstOk(q.n)).length}/${qs.length}</b></div>`}).join('');
+ $('#app').innerHTML=`<div class="res" id="rescard"><div class="hd"><div><div class="nm">${esc(S.name)}</div><div class="muted" style="font-size:12.5px">${esc(M.short||M.title)}</div></div><div class="dt">이스턴영어<br>${esc(S.time||'')}</div></div>
+ <div class="big">${f.score}<small>점</small></div><div class="bigsub">1차 점수 · ${S.hist.length}번 풀어서 ${S.revealed.length?`${ALL.length-S.revealed.length}문제 완성`:'모두 맞힘'}</div>
+ <div class="split">${split}</div>
+ <div class="lab2">1차 틀린 문제</div><div class="wrongs">${f.wrong.length?f.wrong.join(', '):'<span style="color:var(--ok)">없음! 모두 맞혔어요</span>'}</div>
+ <div class="chips" style="margin-top:7px">${ALL.map(q=>`<div class="chip ${status(q.n)}">${q.n}</div>`).join('')}</div>
+ <div class="legend">초록 1차 정답 · 노랑 다시 풀어서 맞힘 · 빨강 정답 보고 끝냄</div>
+ <div class="lab2">틀린 유형 (1차)</div>${trows}
+ ${S.hist.length>1?`<table class="hist"><tr><th>회차</th><th>푼 문제</th><th>맞힘</th><th>틀린 번호</th></tr>${S.hist.map(h=>`<tr><td>${h.round}차</td><td>${h.total}</td><td>${h.total-h.wrong.length}</td><td>${h.wrong.join(', ')||'-'}</td></tr>`).join('')}</table>`:''}</div>
+ <button class="btn send" id="send">선생님께 전송하기</button>
+ <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" id="cp">결과 복사하기</button><button class="btn ghost" style="flex:1" id="again">처음부터 다시</button></div>
+ <div class="muted" style="margin-top:6px">전송하기를 누르면 카카오톡 등으로 바로 보낼 수 있어요. 안 되면 복사된 결과를 선생님 대화방에 붙여넣기 하세요. 이 화면을 캡처해서 보내도 돼요.</div>
+ ${M.summary?`<span class="sec">핵심 정리</span><div class="card">${M.summary}</div>`:''}<span class="sec">전체 해설</span>`+ALL.map(q=>finalQ(q,shown)).join('');
+ foot('');
+ $('#send').onclick=send;
+ $('#cp').onclick=()=>copy(buildText(),'결과를 복사했어요. 선생님 대화방에 붙여넣기 하세요.');
+ $('#again').onclick=()=>{if(confirm('처음부터 다시 풀까요? 지금 기록은 지워져요.')){const nm=S.name;localStorage.removeItem(KEY);S={stage:'start',name:nm};render()}}}
+render();
+</script></body></html>
