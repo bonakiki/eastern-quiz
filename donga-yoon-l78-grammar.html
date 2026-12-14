@@ -76,6 +76,7 @@ table.hist{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}t
 .picks{font-size:14.5px;font-weight:700;margin:6px 0}
 .muted{color:#777;font-size:14px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:9;max-width:90%;text-align:center}
+.diag{font-size:13.5px;line-height:1.6;background:#F6FAFD;border-left:3px solid var(--sky);border-radius:6px;padding:8px 10px;margin-top:4px}
 </style></head><body>
 <header><div class="in"><div class="brand"><svg width="30" height="30" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#4FB3E6"/><g fill="none" stroke="#fff" stroke-width="2.6"><circle cx="30" cy="30" r="19"/><ellipse cx="30" cy="30" rx="9.5" ry="19"/><path d="M11 30h38M30 11v38M14 20h32M14 40h32"/></g></svg><div>이스턴영어<small>EASTERN ENGLISH</small></div></div><div class="prog" id="prog"></div></div></header>
 <div class="wrap" id="app"></div>
@@ -106,7 +107,7 @@ function recPayload(kind){const f=S.first, wt={};f.wrong.forEach(n=>{const t=tk(
   score:f.score+'점',mc:Q.length?`${f.mc}/${Q.length}`:'',sw:SQ.length?`${f.wr}/${SQ.length}`:'',
   groups:Ls.map(L=>{const qs=ALL.filter(q=>q.L===L);return `${L} ${qs.filter(q=>firstOk(q.n)).length}/${qs.length}`}).join(', '),
   wrong:f.wrong.length?f.wrong.join(', '):'없음',types:Object.entries(wt).map(([k,v])=>k+' '+v+'개').join(', '),
-  rounds:S.hist.length+'회',log,written:SQ.map(q=>`${q.n}번: ${(S.wr[q.n]||[])[0]||'(쓰지 않음)'}`).join('\n')}}
+  rounds:S.hist.length+'회',log:f.wrong.map(wrongDetail).join('\n'),diag:diagnose().join('\n'),written:SQ.map(q=>`${q.n}번: ${(S.wr[q.n]||[])[0]||'(쓰지 않음)'}`).join('\n')}}
 async function rec(kind){if(!REC||REC.startsWith('__'))return false;const flag=kind==='final'?'recFinal':'recFirst';if(S[flag])return true;
  S.rid=S.rid||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  try{await fetch(REC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(recPayload(kind))});S[flag]=true;save();return true}catch(e){return false}}
@@ -192,6 +193,34 @@ function pickLine(q){const a=isMC(q)?(S.mc[q.n]||[]):(S.wr[q.n]||[]);
  if(isMC(q))return a.map((v,i)=>`${i+1}차 ${v?N[v-1]:'안 풂'}${v===q.a?' (정답)':''}`).join(' → ');
  return a.map((v,i)=>`${i+1}차 ${v?'“'+esc(v)+'”':'(쓰지 않음)'}${S.sc[q.n]&&S.sc[q.n][i]===1?' (맞음)':''}`).join('<br>')}
 function status(n){return firstOk(n)?'ok':(S.revealed.includes(n)?'no':'fix')}
+// ── 오답 상세 · 문제점 진단 (전송하기, 기록장, 결과 화면 공통) ──
+const cut=(t,k)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>k?t.slice(0,k)+'…':t};
+const plainT=h=>strip(String(h||'').replace(/<br\s*\/?>/gi,' / ').replace(/<(보기|조건)>/g,'[$1]').replace(/&lt;(보기|조건)&gt;/g,'[$1]')).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+function wrongDetail(n){const q=byN(n);
+ let t=`■ ${n}번 [${q.L?q.L+' · ':''}${q.t}] ${cut(plainT(q.stem),60)}`+(q.box?`\n   문제: ${cut(plainT(q.box),90)}`:'')+'\n';
+ if(isMC(q)){const picks=S.mc[n]||[];
+  t+=`   내 답: ${picks.map((v,i)=>`${i+1}차 ${v?N[v-1]+' '+cut(plainT(q.opts[v-1]),40):'안 풂'}`).join(' → ')}\n`;
+  t+=`   정답: ${N[q.a-1]} ${cut(plainT(q.opts[q.a-1]),50)}\n`;
+  [...new Set(picks.filter(v=>v&&v!==q.a))].forEach(v=>{t+=`   문제점(고른 답 ${N[v-1]}): ${(q.why&&q.why[v-1])||''}\n`});
+  if(S.revealed.includes(n))t+=`   → 끝까지 못 맞히고 정답을 보고 끝냄\n`}
+ else{const a=S.wr[n]||[];
+  t+=`   내 답: ${a.map((v,i)=>`${i+1}차 “${v||'(쓰지 않음)'}”`).join(' → ')}\n   모범답안: ${q.model.join(' / ')}\n   문제점: ${q.point}\n`}
+ return t}
+function diagnose(){const f=S.first, out=[];
+ const Ls=[...new Set(ALL.map(q=>q.L).filter(Boolean))];
+ const weak=Ls.map(L=>{const qs=ALL.filter(q=>q.L===L);return{L,w:qs.filter(q=>!firstOk(q.n)).length,t:qs.length}}).filter(x=>x.w).sort((a,b)=>b.w/b.t-a.w/a.t||b.w-a.w);
+ const wt={};f.wrong.forEach(n=>{const k=tk(byN(n));wt[k]=(wt[k]||0)+1});
+ const tw=Object.entries(wt).sort((a,b)=>b[1]-a[1]);
+ if(!f.wrong.length){out.push('1차에 모두 맞혔어요. 약한 부분이 없어요.');return out}
+ if(weak.length)out.push(`약한 부분: ${weak.map(x=>`${x.L} (${x.t}문제 중 ${x.w}개 틀림)`).join(', ')}`);
+ if(tw.length&&tw[0][1]>1)out.push(`가장 많이 틀린 유형: ${tw[0][0]} ${tw[0][1]}개`);
+ const mcW=f.wrong.filter(n=>isMC(byN(n))).length, swW=f.wrong.length-mcW;
+ if(swW)out.push(`서술형 ${swW}개 틀림: 철자·어순·시제를 직접 쓰는 연습이 더 필요해요.`);
+ const hard=f.wrong.filter(n=>byN(n).lv==='하');
+ if(hard.length)out.push(`쉬운(하) 문제도 틀림: ${hard.join(', ')}번 → 기본 개념부터 다시 확인이 필요해요.`);
+ out.push(S.revealed.length?`다시 풀어도 못 맞힌 문제: ${S.revealed.join(', ')}번 → 선생님 설명이 필요해요.`:`다시 풀기 ${S.hist.length}회 만에 모두 맞힘`);
+ if(weak.length)out.push(`추천: ${weak.slice(0,2).map(x=>x.L).join(', ')} 부분의 핵심 정리와 해설을 다시 보기`);
+ return out}
 function buildText(){const f=S.first, wrongTypes={};
  f.wrong.forEach(n=>{const t=tk(byN(n));wrongTypes[t]=(wrongTypes[t]||0)+1});
  let t=`[이스턴영어] ${M.short||M.title}\n이름: ${S.name}\n날짜: ${S.time||''}\n\n1차 점수: ${f.score}점`+(SQ.length?` (객관식 ${f.mc}/${Q.length}, 서술형 ${f.wr}/${SQ.length})`:'')+`\n`;
@@ -199,9 +228,8 @@ function buildText(){const f=S.first, wrongTypes={};
  t+=`1차 틀린 문제: ${f.wrong.length?f.wrong.join(', '):'없음'}\n`;
  if(f.wrong.length)t+=`틀린 유형: ${Object.entries(wrongTypes).map(([k,v])=>k+' '+v+'개').join(', ')}\n`;
  t+=`회차별: ${S.hist.map(h=>`${h.round}차 ${h.total-h.wrong.length}/${h.total}`).join(' → ')}\n`;
- if(f.wrong.length){t+=`\n[오답 기록]\n`;f.wrong.forEach(n=>{const q=byN(n);
-  if(isMC(q))t+=`${n}번(${q.t}) 내 답 ${(S.mc[n]||[]).map(v=>v?N[v-1]:'안 풂').join('→')} / 정답 ${N[q.a-1]}\n`;
-  else t+=`${n}번(${q.t}) 1차 답: ${(S.wr[n]||[])[0]||'(쓰지 않음)'}\n`})}
+ t+=`\n[문제점 진단]\n${diagnose().map(x=>'- '+x).join('\n')}\n`;
+ if(f.wrong.length){t+=`\n[틀린 문제 · 내 답 · 정답 · 문제점]\n`;f.wrong.forEach(n=>{t+=wrongDetail(n)})}
  return t}
 async function send(){const text=buildText();if(!S.recFinal)rec('final').then(recMsg);
  if(navigator.share){try{await navigator.share({title:'이스턴영어 결과',text});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -232,6 +260,7 @@ function final(){const f=S.first, shown=new Set();
  <div class="chips" style="margin-top:7px">${ALL.map(q=>`<div class="chip ${status(q.n)}">${q.n}</div>`).join('')}</div>
  <div class="legend">초록 1차 정답 · 노랑 다시 풀어서 맞힘 · 빨강 정답 보고 끝냄</div>
  <div class="lab2">틀린 유형 (1차)</div>${trows}
+ <div class="lab2">문제점 진단</div><div class="diag">${diagnose().map(x=>'· '+esc(x)).join('<br>')}</div>
  ${S.hist.length>1?`<table class="hist"><tr><th>회차</th><th>푼 문제</th><th>맞힘</th><th>틀린 번호</th></tr>${S.hist.map(h=>`<tr><td>${h.round}차</td><td>${h.total}</td><td>${h.total-h.wrong.length}</td><td>${h.wrong.join(', ')||'-'}</td></tr>`).join('')}</table>`:''}</div>
  <div class="muted" id="recst" style="margin:10px 2px 6px">선생님 기록장에 저장하는 중...</div><button class="btn send" id="send">선생님께 전송하기</button>
  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" id="cp">결과 복사하기</button><button class="btn ghost" style="flex:1" id="again">처음부터 다시</button></div>
