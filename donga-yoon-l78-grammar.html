@@ -96,6 +96,21 @@ function prog(){const p=$('#prog');
  if(S.stage!=='solve'){p.innerHTML=S.name?esc(S.name)+' 학생':'';return}
  const d=S.pool.filter(n=>isMC(byN(n))?S.cur.mc[n]:(S.cur.wr[n]||'').trim()).length;
  p.innerHTML=`${S.round===1?'1차 풀이':S.round+'차 다시 풀기'} <b>${d}/${S.pool.length}</b><div class="bar"><i style="width:${d/S.pool.length*100}%"></i></div>`}
+// ── 선생님 기록장(구글 시트) 자동 저장 ──
+const REC='https://script.google.com/macros/s/AKfycby_Lx-v_zMipICz5r4xklKlIOvFX_8GoAbKVhND9sqI8pVtjSxujaczx785bMuqrORb/exec';
+function recPayload(kind){const f=S.first, wt={};f.wrong.forEach(n=>{const t=tk(byN(n));wt[t]=(wt[t]||0)+1});
+ const Ls=[...new Set(ALL.map(q=>q.L).filter(Boolean))];
+ const log=f.wrong.map(n=>{const q=byN(n);return isMC(q)?`${n}번(${q.t}) 내 답 ${(S.mc[n]||[]).map(v=>v?N[v-1]:'안 풂').join('→')} / 정답 ${N[q.a-1]}`:`${n}번(${q.t}) 1차 답: ${(S.wr[n]||[])[0]||'(쓰지 않음)'}`}).join('\n');
+ return {quiz:M.short||M.title,id:S.rid,name:S.name,
+  status:kind==='final'?(S.revealed.length?`끝남 (정답 보고 끝낸 문제 ${S.revealed.join(', ')})`:'다 맞힘'):'1차 제출 (다시 풀기 중)',
+  score:f.score+'점',mc:Q.length?`${f.mc}/${Q.length}`:'',sw:SQ.length?`${f.wr}/${SQ.length}`:'',
+  groups:Ls.map(L=>{const qs=ALL.filter(q=>q.L===L);return `${L} ${qs.filter(q=>firstOk(q.n)).length}/${qs.length}`}).join(', '),
+  wrong:f.wrong.length?f.wrong.join(', '):'없음',types:Object.entries(wt).map(([k,v])=>k+' '+v+'개').join(', '),
+  rounds:S.hist.length+'회',log,written:SQ.map(q=>`${q.n}번: ${(S.wr[q.n]||[])[0]||'(쓰지 않음)'}`).join('\n')}}
+async function rec(kind){if(!REC||REC.startsWith('__'))return false;const flag=kind==='final'?'recFinal':'recFirst';if(S[flag])return true;
+ S.rid=S.rid||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+ try{await fetch(REC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(recPayload(kind))});S[flag]=true;save();return true}catch(e){return false}}
+function recMsg(ok){const el=document.getElementById('recst');if(el)el.innerHTML=ok?'<b style="color:var(--ok)">결과가 선생님 기록장에 자동으로 저장됐어요.</b>':'<b style="color:var(--no)">인터넷 연결이 안 돼서 기록장에 저장하지 못했어요. 연결되면 전송하기를 눌러 주세요.</b>'}
 function render(){window.scrollTo(0,0);({start,solve,check,round,final})[S.stage]();prog()}
 // correctness of a question in a given round index (0-based)
 const okAt=(n,r)=>{const q=byN(n);return isMC(q)?S.mc[n]&&S.mc[n][r]===q.a:S.sc[n]&&S.sc[n][r]===1};
@@ -158,7 +173,8 @@ function check(){const r=S.round-1, wrs=S.pool.filter(n=>!isMC(byN(n)));
 function closeRound(){const r=S.round-1, wrong=S.pool.filter(n=>!okAt(n,r));
  S.hist.push({round:S.round,total:S.pool.length,wrong});
  if(S.round===1){const ok=ALL.filter(q=>firstOk(q.n));S.first={score:Math.round(ok.length*PER),mc:Q.filter(q=>firstOk(q.n)).length,wr:SQ.filter(q=>firstOk(q.n)).length,wrong}}
- S.remaining=wrong;S.stage=wrong.length?'round':'final'}
+ S.remaining=wrong;S.stage=wrong.length?'round':'final';
+ if(S.round===1){S.rid=S.rid||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));if(wrong.length)rec('first')}}
 
 function round(){const h=S.hist[S.hist.length-1], rem=S.remaining, f=S.first;
  let top=S.round===1?`<div class="muted">${esc(S.name)} 학생의 1차 점수</div><div class="big">${f.score}<small>점</small></div><div class="bigsub">${ALL.length}문제 중 ${ALL.length-f.wrong.length}문제 정답</div>`
@@ -187,7 +203,7 @@ function buildText(){const f=S.first, wrongTypes={};
   if(isMC(q))t+=`${n}번(${q.t}) 내 답 ${(S.mc[n]||[]).map(v=>v?N[v-1]:'안 풂').join('→')} / 정답 ${N[q.a-1]}\n`;
   else t+=`${n}번(${q.t}) 1차 답: ${(S.wr[n]||[])[0]||'(쓰지 않음)'}\n`})}
  return t}
-async function send(){const text=buildText();
+async function send(){const text=buildText();if(!S.recFinal)rec('final').then(recMsg);
  if(navigator.share){try{await navigator.share({title:'이스턴영어 결과',text});return}catch(e){if(e&&e.name==='AbortError')return}}
  copy(text,'결과를 복사했어요. 카카오톡 선생님 대화방에 붙여넣기 해서 보내 주세요.')}
 async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
@@ -217,11 +233,12 @@ function final(){const f=S.first, shown=new Set();
  <div class="legend">초록 1차 정답 · 노랑 다시 풀어서 맞힘 · 빨강 정답 보고 끝냄</div>
  <div class="lab2">틀린 유형 (1차)</div>${trows}
  ${S.hist.length>1?`<table class="hist"><tr><th>회차</th><th>푼 문제</th><th>맞힘</th><th>틀린 번호</th></tr>${S.hist.map(h=>`<tr><td>${h.round}차</td><td>${h.total}</td><td>${h.total-h.wrong.length}</td><td>${h.wrong.join(', ')||'-'}</td></tr>`).join('')}</table>`:''}</div>
- <button class="btn send" id="send">선생님께 전송하기</button>
+ <div class="muted" id="recst" style="margin:10px 2px 6px">선생님 기록장에 저장하는 중...</div><button class="btn send" id="send">선생님께 전송하기</button>
  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" id="cp">결과 복사하기</button><button class="btn ghost" style="flex:1" id="again">처음부터 다시</button></div>
  <div class="muted" style="margin-top:6px">전송하기를 누르면 카카오톡 등으로 바로 보낼 수 있어요. 안 되면 복사된 결과를 선생님 대화방에 붙여넣기 하세요. 이 화면을 캡처해서 보내도 돼요.</div>
  ${M.summary?`<span class="sec">핵심 정리</span><div class="card">${M.summary}</div>`:''}<span class="sec">전체 해설</span>`+ALL.map(q=>finalQ(q,shown)).join('');
  foot('');
+ rec('final').then(recMsg);
  $('#send').onclick=send;
  $('#cp').onclick=()=>copy(buildText(),'결과를 복사했어요. 선생님 대화방에 붙여넣기 하세요.');
  $('#again').onclick=()=>{if(confirm('처음부터 다시 풀까요? 지금 기록은 지워져요.')){const nm=S.name;localStorage.removeItem(KEY);S={stage:'start',name:nm};render()}}}
